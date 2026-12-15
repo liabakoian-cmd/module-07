@@ -1,0 +1,21 @@
+
+groups:
+  - name: microservices-alerts
+    rules:
+      - alert: HighErrorGauge
+        expr: dummy_http_errors_count > 50
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "High error count detected"
+          description: "Error gauge is above 50 for more than 1 minute."
+
+      - alert: ServiceDown
+        expr: up{job=~"billing|auth"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Microservice is unavailable"
+          description: "A monitored microservice has been unavailable for more than 1 minute."
