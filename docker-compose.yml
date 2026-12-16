@@ -46,14 +46,12 @@ services:
     container_name: alertmanager
     volumes:
       - ./alertmanager/config.yml:/etc/alertmanager/config.yml:ro
-      - ./alertmanager/secrets/telegram_bot_token:/etc/alertmanager/secrets/telegram_bot_token:ro
+    secrets:
+      - telegram_bot_token
     command:
       - --config.file=/etc/alertmanager/config.yml
     ports:
       - "9093:9093"
-    environment:
-      TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
-      TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
     restart: unless-stopped
 
   loki:
@@ -104,3 +102,6 @@ volumes:
   prometheus_data:
   loki_data:
   grafana_data:
+secrets:
+  telegram_bot_token:
+    environment: TELEGRAM_BOT_TOKEN
