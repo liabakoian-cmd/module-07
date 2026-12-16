@@ -1,0 +1,19 @@
+
+metrics:
+  - name: http_requests_total
+    type: counter
+    size: 1
+    labels:
+      service: [auth]
+
+  - name: http_errors_count
+    type: gauge
+    size: 1
+    labels:
+      service: [auth]
+
+  - name: cpu_utilization
+    type: gauge
+    size: 1
+    labels:
+      service: [auth]
